@@ -1,3 +1,5 @@
 *.mp4
 *.csv
 astrophage_spread_*
+__pycache__/*
+venv/*

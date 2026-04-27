@@ -34,16 +34,22 @@ This project visualizes the exponential spread of Astrophage starting from **Tau
    ./setup.sh
    ```
 
-2. **Run the Simulation:**
+3. **Interactive Visualization:**
+   Launch the Streamlit dashboard to explore the simulation interactively.
    ```bash
    source venv/bin/activate
-   python simulate.py
+   streamlit run interactive.py
    ```
-   *Note: Generating a 5-minute video (9,000 frames) at 30 FPS can take significant time depending on your CPU/GPU.*
+   - **Start Star:** Choose any star within the neighborhood as the source.
+   - **Max Jump:** Adjust the interstellar travel constraint in real-time.
+   - **Timeline Slider:** Scrub through years to see the spread front move.
 
 ## Project Structure
-- `simulate.py`: The main simulation and rendering engine.
+- `core.py`: Shared simulation logic (Dijkstra, data filtering).
+- `simulate.py`: High-quality video generation engine (Matplotlib/FFmpeg).
+- `interactive.py`: Web-based interactive tool (Streamlit/Plotly).
 - `setup.sh`: Environment and data preparation script.
+
 - `requirements.txt`: Python dependencies (`pandas`, `numpy`, `networkx`, `matplotlib`, `scipy`, `tqdm`).
 - `hygdata.csv`: The stellar database (downloaded during setup).
 
