@@ -9,15 +9,15 @@ This project visualizes the exponential spread of Astrophage starting from **Tau
 ### Core Mechanics
 - **Star Map:** Real 3D coordinates (X, Y, Z) in parsecs, centered on Sol.
 - **Jump Limit:** 8 lightyears (~2.45 parsecs). Astrophage can only survive a journey between stars within this distance.
-- **Time Scaling:** Each jump represents an 8-year generational step.
-- **Dynamic Visualization:** A 5-minute animated fly-through starting with a tight zoom on Sol and gradually expanding to show the breadth of the infection.
+- **Time Scaling:** Spread moves at the speed of light (1 ly = 1 year).
+- **Dynamic Visualization:** An animated fly-through starting with a tight zoom on Sol and gradually expanding to show the breadth of the infection.
 
 ## Visual Features
 - **Red Lines:** Show the paths (edges) the Astrophage took to infect new star systems.
-- **Traveling Lines:** Smoothly animated segments showing the Astrophage currently in transit between stars.
+- **Yellow/Orange Traveling Lines:** Smoothly animated segments showing the Astrophage currently in transit between stars.
 - **Star Indicators:** 
-  - **White:** Uninfected stars.
-  - **Yellow:** Infected stars.
+  - **Star Color/Size:** Realistic stellar colors (based on Color Index) and sizes (based on Absolute Magnitude).
+  - **Yellow Tint:** Indicates an infected star system.
   - **Cyan Star (⭐):** Sol (Target). Turns yellow and pulses when reached.
 
 ## Prerequisites
@@ -34,6 +34,23 @@ This project visualizes the exponential spread of Astrophage starting from **Tau
    ./setup.sh
    ```
 
+2. **Generate Simulation Video:**
+   The `simulate.py` script creates a high-quality 3D animation using Matplotlib and FFmpeg.
+   
+   - **Production Mode (Full Movie):**
+     Generates a 5-minute video (9,000 frames). This takes significant time.
+     ```bash
+     source venv/bin/activate
+     python simulate.py
+     ```
+   
+   - **Test Mode (3 Stills):**
+     Generates only the first frame, the Sol-reached frame, and the final frame as `.png` images. Great for verifying look and feel.
+     ```bash
+     source venv/bin/activate
+     python simulate.py test
+     ```
+
 3. **Interactive Visualization:**
    Launch the Streamlit dashboard to explore the simulation interactively.
    ```bash
@@ -43,15 +60,15 @@ This project visualizes the exponential spread of Astrophage starting from **Tau
    - **Start Star:** Choose any star within the neighborhood as the source.
    - **Max Jump:** Adjust the interstellar travel constraint in real-time.
    - **Timeline Slider:** Scrub through years to see the spread front move.
+   - **Play Button:** Animate the spread live with adjustable speed.
 
 ## Project Structure
-- `core.py`: Shared simulation logic (Dijkstra, data filtering).
+- `core.py`: Shared simulation logic (Dijkstra, data filtering, realistic star mapping).
 - `simulate.py`: High-quality video generation engine (Matplotlib/FFmpeg).
 - `interactive.py`: Web-based interactive tool (Streamlit/Plotly).
 - `setup.sh`: Environment and data preparation script.
-
-- `requirements.txt`: Python dependencies (`pandas`, `numpy`, `networkx`, `matplotlib`, `scipy`, `tqdm`).
+- `requirements.txt`: Python dependencies.
 - `hygdata.csv`: The stellar database (downloaded during setup).
 
 ## Scientific Data Source
-The stellar coordinates are provided by the [HYG Database](https://astronexus.com/projects/hyg), which combines the Hipparcos, Yale Bright Star, and Gliese catalogs.
+The stellar coordinates and properties are provided by the [HYG Database](https://astronexus.com/projects/hyg), which combines the Hipparcos, Yale Bright Star, and Gliese catalogs.
