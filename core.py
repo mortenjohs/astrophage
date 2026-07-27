@@ -4,6 +4,7 @@ import networkx as nx
 from scipy.spatial import cKDTree
 
 PC_TO_LY = 3.26156
+ASTROPHAGE_SPEED_C = 0.92
 
 def ci_to_rgb(ci):
     """Simple mapping of Color Index (B-V) to RGB colors."""
@@ -43,8 +44,9 @@ def run_simulation(df, max_jump_ly, start_idx):
     G = nx.Graph()
     G.add_nodes_from(range(len(df)))
     for u, v in pairs:
-        d = np.linalg.norm(coords[u] - coords[v]) * PC_TO_LY
-        G.add_edge(u, v, weight=d)
+        d_ly = np.linalg.norm(coords[u] - coords[v]) * PC_TO_LY
+        travel_time_years = d_ly / ASTROPHAGE_SPEED_C
+        G.add_edge(u, v, weight=travel_time_years)
     
     # Dijkstra to calculate infection times
     distances_from_start, predecessors_dict = nx.single_source_dijkstra(G, start_idx, weight='weight')

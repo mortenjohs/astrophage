@@ -638,6 +638,7 @@
         let targetArrivalYear = Infinity;
 
         const PC_TO_LY = 3.26156;
+        const ASTROPHAGE_SPEED_C = 0.92;
 
         // B-V Color Index to RGB Converter
         function ciToRgb(ci) {
@@ -735,8 +736,9 @@
                                 const distSq = dx2*dx2 + dy2*dy2 + dz2*dz2;
                                 if (distSq <= maxJumpPcSq) {
                                     const distLy = Math.sqrt(distSq) * PC_TO_LY;
-                                    adj[i].push({ node: j, weight: distLy });
-                                    adj[j].push({ node: i, weight: distLy });
+                                    const travelTimeYears = distLy / ASTROPHAGE_SPEED_C;
+                                    adj[i].push({ node: j, weight: travelTimeYears });
+                                    adj[j].push({ node: i, weight: travelTimeYears });
                                 }
                             }
                         }
