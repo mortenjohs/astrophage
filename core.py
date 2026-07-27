@@ -26,7 +26,10 @@ def load_and_filter_data(csv_path, radius_pc):
     # Calculate realistic sizes based on absolute magnitude (absmag)
     df['base_size'] = np.clip((15 - df['absmag']) * 0.5, 0.5, 20)
     # Calculate star colors
-    df['rgb'] = [ci_to_rgb(ci) for ci in df['ci']]
+    rgbs = [ci_to_rgb(ci) for ci in df['ci']]
+    df['rgb'] = rgbs
+    df['rgb_str'] = [f"rgb({int(r*255)},{int(g*255)},{int(b*255)})" for r, g, b in rgbs]
+    df['inf_rgb_str'] = [f"rgb({int((r+1.0)/2*255)},{int((g+1.0)/2*255)},{int(b/2*255)})" for r, g, b in rgbs]
     
     return df
 
