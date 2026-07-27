@@ -4,71 +4,70 @@ A 3D simulation of the "Astrophage" spread across the local stellar neighborhood
 
 ## Overview
 
-This project visualizes the exponential spread of Astrophage starting from **Tau Ceti** and moving toward **Sol**. The simulation uses real-world stellar data from the **HYG Database (v4.2)** to map out stars and simulate interstellar "jumps" based on biological constraints.
+This project visualizes the interstellar spread of Astrophage starting from **Tau Ceti** (or any origin star system) and propagating toward **Sol** (or any chosen target system). The simulation uses real-world stellar data from the **HYG Database (v4.2)** to map out stars and simulate propagation paths using a graph-based Dijkstra shortest-path algorithm.
 
-### Core Mechanics
-- **Star Map:** Real 3D coordinates (X, Y, Z) in parsecs, centered on Sol.
-- **Jump Limit:** 8 lightyears (~2.45 parsecs). Astrophage can only survive a journey between stars within this distance.
-- **Time Scaling:** Spread moves at the speed of light (1 ly = 1 year).
-- **Dynamic Visualization:** An animated fly-through starting with a tight zoom on Sol and gradually expanding to show the breadth of the infection.
+### Core Mechanics & Physics
+- **Star Map:** Real 3D coordinates $(X, Y, Z)$ in parsecs, centered on Sol.
+- **Jump Limit:** Default $8.0$ lightyears ($\approx 2.45$ parsecs) survival range per jump (adjustable with $0.1$ ly precision).
+- **Astrophage Speed:** Astrophage travels at **$0.92 \, c$** ($92\%$ the speed of light). Jump travel duration in years is calculated as:
+  $$\text{Travel Time (years)} = \frac{\text{Distance (lightyears)}}{0.92}$$
+  *(For example, Tau Ceti $\rightarrow$ Sol across the 31.65 ly 5-hop path takes 34.4 years).*
+- **Dynamic Visualization:** 3D WebGL fly-through displaying uninfected stars, expanding infection waves, propagation edges, and dynamic target system tracking.
+
+---
+
+## Interactive Applications
+
+### 1. Standalone Single Page HTML5 App (`index.html`)
+A pure client-side WebGL application built with Plotly.js, PapaParse, and a custom spatial-grid binary min-heap Dijkstra engine in JavaScript ($< 10\text{ ms}$ computation time).
+
+- **Zero Install / Zero Build:** Runs in any browser. Serve via Python or access online.
+  ```bash
+  python -m http.server 8000
+  # Open http://localhost:8000/index.html
+  ```
+- **In-Memory Gzip Decompression:** Directly downloads and unzips compressed catalog archives (`.csv.gz`) in browser memory using native `DecompressionStream` or Pako.
+- **Dropbox & Cloud Integration:** Automatically transforms Dropbox share links (`www.dropbox.com/...`) into raw stream URLs (`dl.dropboxusercontent.com/...&raw=1`).
+- **Source & Target Selectors:** Live searchable autocomplete inputs to select any origin star and any target star.
+- **60 FPS WebGL Playback:** Smooth GPU-accelerated client animation loop with zero server latency.
+
+### 2. Streamlit Dashboard (`interactive.py`)
+An interactive Python dashboard featuring real-time parameter tweaking.
+
+- **Launch:**
+  ```bash
+  streamlit run interactive.py
+  ```
+- **Features:**
+  - **Client-Side GPU Engine:** 60 FPS zero-flicker WebGL playback via Plotly frames.
+  - **Source & Target Selectors:** Choose any origin and target star system.
+  - **Fine Jump Control:** Slider precision of $0.1$ ly increments.
+
+### 3. Video Generator (`simulate.py`)
+High-quality Matplotlib/FFmpeg movie generator with camera zoom and timestamped parameter logging.
+```bash
+python simulate.py        # Full production video
+python simulate.py test   # 3 PNG stills check
+```
+
+---
 
 ## Visual Features
-- **Red Lines:** Show the paths (edges) the Astrophage took to infect new star systems.
-- **Yellow/Orange Traveling Lines:** Smoothly animated segments showing the Astrophage currently in transit between stars.
-- **Star Indicators:** 
-  - **Star Color/Size:** Realistic stellar colors (based on Color Index) and sizes (based on Absolute Magnitude).
-  - **Yellow Tint:** Indicates an infected star system.
-  - **Cyan Star (⭐):** Sol (Target). Turns yellow and pulses when reached.
+- **Red Lines:** Completed infection path links between star systems.
+- **Yellow Active Lines:** Animated wave fronts representing Astrophage currently in transit.
+- **Realistic Star Styling:** Colors calculated from astronomical Color Index (B-V) and sizes scaled by Absolute Magnitude.
+- **Target Star Marker:** Cyan diamond lozenge marker that turns bright yellow when reached.
 
-## Prerequisites
-
-- **Python 3.10+**
-- **FFmpeg:** Required by Matplotlib to save the `.mp4` video.
-
-## Setup & Usage
-
-1. **Initialize Environment & Data:**
-   The `setup.sh` script will create a virtual environment, install dependencies, and download the ~13MB HYG database.
-   ```bash
-   chmod +x setup.sh
-   ./setup.sh
-   ```
-
-2. **Generate Simulation Video:**
-   The `simulate.py` script creates a high-quality 3D animation using Matplotlib and FFmpeg.
-   
-   - **Production Mode (Full Movie):**
-     Generates a 5-minute video (9,000 frames). This takes significant time.
-     ```bash
-     source venv/bin/activate
-     python simulate.py
-     ```
-   
-   - **Test Mode (3 Stills):**
-     Generates only the first frame, the Sol-reached frame, and the final frame as `.png` images. Great for verifying look and feel.
-     ```bash
-     source venv/bin/activate
-     python simulate.py test
-     ```
-
-3. **Interactive Visualization:**
-   Launch the Streamlit dashboard to explore the simulation interactively.
-   ```bash
-   source venv/bin/activate
-   streamlit run interactive.py
-   ```
-   - **Start Star:** Choose any star within the neighborhood as the source.
-   - **Max Jump:** Adjust the interstellar travel constraint in real-time.
-   - **Timeline Slider:** Scrub through years to see the spread front move.
-   - **Play Button:** Animate the spread live with adjustable speed.
+---
 
 ## Project Structure
-- `core.py`: Shared simulation logic (Dijkstra, data filtering, realistic star mapping).
-- `simulate.py`: High-quality video generation engine (Matplotlib/FFmpeg).
-- `interactive.py`: Web-based interactive tool (Streamlit/Plotly).
-- `setup.sh`: Environment and data preparation script.
-- `requirements.txt`: Python dependencies.
-- `hygdata.csv`: The stellar database (downloaded during setup).
+- `index.html`: Standalone single-page WebGL app (Plotly.js, PapaParse, spatial min-heap Dijkstra).
+- `interactive.py`: Streamlit interactive dashboard with GPU playback mode.
+- `core.py`: Python simulation core ($0.92 \, c$ Dijkstra graph search & pandas data loader).
+- `simulate.py`: MP4 animation exporter (Matplotlib 3D & FFmpeg).
+- `hygdata.csv`: Local stellar database (downloaded during setup or loaded via Dropbox URL).
+
+---
 
 ## Scientific Data Source
-The stellar coordinates and properties are provided by the [HYG Database](https://astronexus.com/projects/hyg), which combines the Hipparcos, Yale Bright Star, and Gliese catalogs.
+Stellar coordinates and physical parameters are provided by the [HYG Database](https://astronexus.com/projects/hyg) (v4.2), combining the Hipparcos, Yale Bright Star, and Gliese catalogs.
