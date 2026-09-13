@@ -2,6 +2,11 @@
 
 A 3D simulation of the "Astrophage" spread across the local stellar neighborhood, inspired by Andy Weir's *Project Hail Mary*.
 
+![AI Assisted](https://img.shields.io/badge/AI%20Assisted-Claude%20%2F%20Gemini-blueviolet)
+
+## AI Assistance Disclosure
+Parts of the codebase, boilerplate, or documentation in this repository were written with the assistance of Large Language Models (LLMs) like Claude and Gemini. All logic and generated code have been reviewed, tested, and validated by the maintainer.
+
 ## Overview
 
 This project visualizes the interstellar spread of Astrophage starting from **Tau Ceti** (or any origin star system) and propagating toward **Sol** (or any chosen target system). The simulation uses real-world stellar data from the **HYG Database (v4.2)** to map out stars and simulate propagation paths using a graph-based Dijkstra shortest-path algorithm.
